@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse, search, and share the latest Google Cloud BigQuery release notes.">
+    <title>BigQuery Release Notes Hub</title>
+    <!-- Modern Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar/Left Navigation -->
+        <header class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h1>BQ Notes</h1>
+                </div>
+                <p class="subtitle">BigQuery Release Explorer</p>
+            </div>
+
+            <!-- Controls section: Search and Filters -->
+            <div class="sidebar-controls">
+                <div class="search-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="search-input" placeholder="Search updates..." autocomplete="off">
+                </div>
+
+                <div class="filter-section">
+                    <h3>Filter by Type</h3>
+                    <div class="filter-chips" id="filter-chips">
+                        <button class="chip active" data-type="all">All Updates</button>
+                        <button class="chip" data-type="feature">Features</button>
+                        <button class="chip" data-type="deprecation">Deprecations</button>
+                        <button class="chip" data-type="issue">Issues & Fixes</button>
+                        <button class="chip" data-type="announcement">Announcements</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="refresh-btn" class="btn btn-primary">
+                    <svg class="btn-icon spinner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                    </svg>
+                    <span>Refresh Feed</span>
+                </button>
+                <div class="status-indicator">
+                    <span class="dot"></span>
+                    <span id="last-updated-text">Checking...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Feed Column -->
+        <main class="feed-column">
+            <div class="feed-header">
+                <h2>Release Feed <span class="badge" id="item-count">0</span></h2>
+                <div class="sort-selector">
+                    <label for="sort-select">Sort:</label>
+                    <select id="sort-select">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Feed Content -->
+            <div class="feed-container" id="feed-container">
+                <!-- Loading State -->
+                <div class="loading-state" id="loading-state">
+                    <div class="spinner"></div>
+                    <p>Fetching BigQuery release notes...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state hidden" id="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                    <p>No release notes found matching your criteria.</p>
+                </div>
+
+                <!-- Cards will be populated here -->
+                <div class="cards-grid" id="cards-grid"></div>
+            </div>
+        </main>
+
+        <!-- Right Detail / Tweet Panel -->
+        <aside class="detail-panel" id="detail-panel">
+            <div class="panel-empty-state" id="panel-empty-state">
+                <div class="illustration">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                </div>
+                <h3>Select an Update</h3>
+                <p>Click any release note in the feed to view its full details and draft a tweet.</p>
+            </div>
+
+            <div class="panel-content hidden" id="panel-content">
+                <div class="detail-header">
+                    <span class="type-badge" id="detail-badge">Feature</span>
+                    <span class="detail-date" id="detail-date">June 17, 2026</span>
+                </div>
+
+                <div class="detail-body">
+                    <div class="detail-html" id="detail-html">
+                        <!-- Raw update HTML content goes here -->
+                    </div>
+                </div>
+
+                <!-- Tweet Composer Section -->
+                <div class="tweet-composer-card">
+                    <div class="composer-header">
+                        <div class="composer-title">
+                            <svg class="twitter-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                            <span>Compose Tweet</span>
+                        </div>
+                        <span class="char-counter" id="char-counter">0 / 280</span>
+                    </div>
+
+                    <textarea id="tweet-textarea" placeholder="What's happening?"></textarea>
+                    
+                    <div class="composer-footer">
+                        <button id="tweet-btn" class="btn btn-accent">
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="btn-icon">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                            <span>Tweet this update</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="external-links">
+                    <a id="detail-source-link" href="#" target="_blank" class="text-link">
+                        <span>View official release notes</span>
+                        <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
