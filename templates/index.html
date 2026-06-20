@@ -16,13 +16,19 @@
         <!-- Sidebar/Left Navigation -->
         <header class="app-sidebar">
             <div class="sidebar-header">
-                <div class="logo-container">
-                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <h1>BQ Notes</h1>
+                <div class="sidebar-header-top">
+                    <div class="logo-container">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <h1>BQ Notes</h1>
+                    </div>
+                    <button id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle theme">
+                        <svg class="sun-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
                 </div>
                 <p class="subtitle">BigQuery Release Explorer</p>
             </div>
@@ -91,6 +97,7 @@
                         <line x1="8" y1="12" x2="16" y2="12"></line>
                     </svg>
                     <p>No release notes found matching your criteria.</p>
+                    <button id="clear-search-btn" class="btn btn-primary" style="margin-top: 16px; width: auto;">Clear Search & Filters</button>
                 </div>
 
                 <!-- Cards will be populated here -->
@@ -114,6 +121,13 @@
             </div>
 
             <div class="panel-content hidden" id="panel-content">
+                <button id="back-to-feed-btn" class="back-to-feed-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span>Back to Feed</span>
+                </button>
                 <div class="detail-header">
                     <span class="type-badge" id="detail-badge">Feature</span>
                     <span class="detail-date" id="detail-date">June 17, 2026</span>
@@ -134,17 +148,30 @@
                             </svg>
                             <span>Compose Tweet</span>
                         </div>
-                        <span class="char-counter" id="char-counter">0 / 280</span>
+                        <div class="counter-wrapper">
+                            <svg class="progress-ring" width="20" height="20">
+                                <circle class="progress-ring__bg" stroke="var(--border-color)" stroke-width="2" fill="transparent" r="8" cx="10" cy="10"/>
+                                <circle class="progress-ring__circle" stroke="var(--color-accent)" stroke-width="2" fill="transparent" r="8" cx="10" cy="10"/>
+                            </svg>
+                            <span class="char-counter" id="char-counter">0 / 280</span>
+                        </div>
                     </div>
 
                     <textarea id="tweet-textarea" placeholder="What's happening?"></textarea>
                     
                     <div class="composer-footer">
+                        <button id="copy-btn" class="btn btn-secondary">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>Copy Tweet</span>
+                        </button>
                         <button id="tweet-btn" class="btn btn-accent">
                             <svg viewBox="0 0 24 24" fill="currentColor" class="btn-icon">
                                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                             </svg>
-                            <span>Tweet this update</span>
+                            <span>Tweet</span>
                         </button>
                     </div>
                 </div>
